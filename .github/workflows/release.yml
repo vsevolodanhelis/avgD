@@ -82,4 +82,4 @@ jobs:
             gh release create $tag --repo $repo --title "AvgD $v" --notes-file $notes --target master
           }
           Copy-Item dist\latest.json,dist\SHA256SUMS.txt dist\artifacts\
-          Get-ChildItem dist\artifacts | ForEach-Object { gh release upload $tag --repo $repo --clobber $_.FullName }
+          Get-ChildItem dist\artifacts -File | Where-Object { $_.Extension -ne ".wixpdb" } | ForEach-Object { gh release upload $tag --repo $repo --clobber $_.FullName }

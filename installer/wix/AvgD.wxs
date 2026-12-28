@@ -13,7 +13,7 @@
     <MajorUpgrade DowngradeErrorMessage="Новіша версія AvgD уже встановлена." />
     <MediaTemplate EmbedCab="yes" />
 
-    <Icon Id="AvgDIcon.ico" SourceFile="..\..\crates\avgd-server\resources\avgd.ico" />
+    <Icon Id="AvgDIcon.ico" SourceFile="crates\avgd-server\resources\avgd.ico" />
     <Property Id="ARPPRODUCTICON" Value="AvgDIcon.ico" />
     <Property Id="ARPHELPLINK" Value="https://github.com/vsevolodanhelis/avgD" />
 

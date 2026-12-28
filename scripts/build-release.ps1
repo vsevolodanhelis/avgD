@@ -1,5 +1,5 @@
 # Local release build for AvgD (Windows).
-# Requires cargo/rustc; Inno Setup (ISCC.exe) and WiX v5 (`dotnet tool install --global wix`) are optional —
+# Requires cargo/rustc; Inno Setup (ISCC.exe) and WiX v5 (`dotnet tool install --global wix --version 5.0.2`) are optional —
 # without them only the portable ZIP and checksums are produced (GitHub Actions builds all artifacts).
 # Usage: pwsh scripts/build-release.ps1 [-Version 1.0.0] [-Snapshot list\Shortpep_17801.xml] [-SkipTests]
 param(

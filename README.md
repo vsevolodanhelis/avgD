@@ -311,7 +311,7 @@ instance.json            лише поки відкрите вікно
   для seed-бази, у git не зберігається).
 - **CI/CD** (`.github/workflows`): `ci.yml` — тести, clippy, release-збірка на `windows-latest`;
   `release.yml` (тег `v*`) — тести → release-збірка (MSVC) → завантаження снимка → seed →
-  `scripts/stage.ps1` → Inno Setup → WiX MSI → `scripts/make_latest.py` → публікація в
+  `scripts/stage.ps1` → Inno Setup → WiX MSI (v5.0.2) → `scripts/make_latest.py` → публікація в
   `avgD-releases` через секрет `RELEASES_TOKEN` (fine-grained PAT із `contents:write`).
 - **Локальна збірка**: `pwsh scripts/build-release.ps1 -Version 1.0.0` (ISCC.exe та `wix`
   використовуються, якщо встановлені; інакше — portable ZIP, `latest.json`, `SHA256SUMS.txt`).

@@ -1,0 +1,8 @@
+[package]
+name = "avgd-export"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde_json.workspace = true
+rust_xlsxwriter.workspace = true

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Реєстр публічних осіб</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app" class="app-shell">
+  <aside class="sidebar" aria-label="Навігація">
+    <nav class="side-nav">
+      <a class="nav-item" href="#/dashboard" data-route="dashboard">
+        <span data-i18n="nav.dashboard">Головна панель</span>
+      </a>
+      <a class="nav-item" href="#/registry" data-route="registry">
+        <span data-i18n="nav.registry">Реєстр ПЕП</span>
+      </a>
+      <a class="nav-item" href="#/history" data-route="history">
+        <span data-i18n="nav.history">Історія перевірок</span>
+      </a>
+      <a class="nav-item" href="#/related" data-route="related">
+        <span data-i18n="nav.related">Пов’язані особи</span>
+      </a>
+      <div class="nav-spacer"></div>
+      <a class="nav-item" href="#/settings" data-route="settings">
+        <span data-i18n="nav.settings">Налаштування</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="content">
+    <header class="topbar">
+      <h1 id="top-title" class="top-title">Головна панель</h1>
+      <div class="top-actions">
+        <span id="offline-note" class="offline-note hidden" role="status"></span>
+        <button type="button" class="btn ghost sm" id="btn-lang" title=""></button>
+        <button type="button" class="btn ghost sm" id="btn-help-top" data-open-help data-i18n="nav.help">Довідка</button>
+      </div>
+    </header>
+
+    <div id="update-banner" class="update-banner hidden" role="status"></div>
+
+    <main id="view" class="view" aria-live="polite"></main>
+  </div>
+</div>
+
+<!-- Person card drawer -->
+<div id="person-backdrop" class="backdrop hidden"></div>
+<aside id="person-panel" class="slideover person-panel hidden" role="dialog" aria-modal="true" aria-labelledby="person-head-title">
+  <div class="so-head">
+    <h2 id="person-head-title">Картка ПЕП</h2>
+    <div class="so-head-actions" id="person-head-actions"></div>
+    <button type="button" class="icon-btn" id="person-close" aria-label="Close">✕</button>
+  </div>
+  <div id="person-body" class="so-body person-body"></div>
+</aside>
+
+<!-- Sources slide-over -->
+<div id="sources-backdrop" class="backdrop hidden"></div>
+<aside id="sources-panel" class="slideover hidden" role="dialog" aria-modal="true" aria-labelledby="so-title">
+  <div class="so-head">
+    <h2 id="so-title">Джерела даних</h2>
+    <div class="so-head-actions" id="so-head-actions"></div>
+    <button type="button" class="icon-btn" id="so-close" aria-label="Close">✕</button>
+  </div>
+  <div id="sources-body" class="so-body"></div>
+</aside>
+
+<div id="modal-root" class="modal-root hidden"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="print-area" class="print-area" aria-hidden="true"></div>
+<script src="/app.js"></script>
+</body>
+</html>

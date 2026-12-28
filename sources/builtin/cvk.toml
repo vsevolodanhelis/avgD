@@ -1,0 +1,56 @@
+id = "cvk"
+name = "Центральна виборча комісія — Склад"
+name_en = "Central Election Commission — Members"
+kind = "html"
+enabled = true
+match = ["https://www.cvk.gov.ua/sklad_cvk.html", "https://www.cvk.gov.ua/sklad_cvk.html?*", "https://cvk.gov.ua/sklad_cvk.html*"]
+url = "https://www.cvk.gov.ua/sklad_cvk.html"
+description = "Чинний склад ЦВК. Архівні картки (колишні члени з датами повноважень) пропускаються."
+
+[registry]
+category = "national"
+organization = "ЦВК"
+country = "Україна"
+
+[row]
+# Картки з класом sklad-item-archive — це колишні члени комісії.
+selector = "div.sklad-item:not(.sklad-item-archive)"
+
+[request]
+delay_ms = 500
+# Сайт ЦВК обриває з'єднання для клієнтів із User-Agent, що не починається з "Mozilla/5.0".
+# Сумісний UA з ідентифікатором AvgD; robots.txt сайту обмежень не містить.
+headers = { User-Agent = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36 AvgD/0.1" }
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+selector = "h4"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+selector = "p"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "profile"
+label = "Профіль"
+label_en = "Profile URL"
+selector = "a.sklad-title @href"
+transform = ["abs_url"]

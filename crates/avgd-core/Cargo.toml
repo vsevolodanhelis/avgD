@@ -1,0 +1,15 @@
+[package]
+name = "avgd-core"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+scraper.workspace = true
+regex.workspace = true
+url.workspace = true
+encoding_rs.workspace = true

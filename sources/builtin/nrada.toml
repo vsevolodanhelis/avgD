@@ -1,0 +1,48 @@
+id = "nrada"
+name = "Національна рада з питань телебачення і радіомовлення — Члени"
+name_en = "National Council on Television and Radio Broadcasting — Members"
+kind = "html"
+enabled = true
+match = ["https://webportal.nrada.gov.ua/pro-natsionalnu-radu", "https://webportal.nrada.gov.ua/pro-natsionalnu-radu/", "https://webportal.nrada.gov.ua/pro-natsionalnu-radu/?*"]
+url = "https://webportal.nrada.gov.ua/pro-natsionalnu-radu/"
+description = "Члени Національної ради (розділ «Члени Національної ради»). Представники в регіонах не входять."
+
+[registry]
+category = "national"
+organization = "Національна рада з питань телебачення і радіомовлення"
+country = "Україна"
+
+[row]
+# Абзаци з посиланням на картку члена; у розділі їх 8 (ПІБ), наступний абзац — посада.
+selector = "p.wp-block-paragraph:has(a[href*='/members/'])"
+
+[request]
+delay_ms = 500
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+# У розмітці бувають порожні вкладені посилання — рушій бере перший непорожній текст.
+selector = "a[href*='/members/']"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+# «+ p» — наступний абзац після ПІБ.
+selector = "+ p"
+transform = ["collapse_ws"]

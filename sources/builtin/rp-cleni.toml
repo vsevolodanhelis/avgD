@@ -1,0 +1,52 @@
+id = "rp-cleni"
+name = "Рахункова палата — Члени"
+name_en = "Accounting Chamber — Members"
+kind = "html"
+enabled = true
+match = ["https://rp.gov.ua/cleni-raxunkovoyi-palati", "https://rp.gov.ua/cleni-raxunkovoyi-palati/", "https://rp.gov.ua/cleni-raxunkovoyi-palati?*"]
+url = "https://rp.gov.ua/cleni-raxunkovoyi-palati"
+description = "Члени Рахункової палати (окремі картки на сторінці «Члени Рахункової палати»)."
+
+[registry]
+category = "national"
+organization = "Рахункова палата"
+country = "Україна"
+
+[row]
+selector = "#page-items-list .uk-lead-item"
+
+[request]
+delay_ms = 500
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+selector = ".uk-lead-item-title a"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+selector = ".uk-opacity-50"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "profile"
+label = "Профіль"
+label_en = "Profile URL"
+selector = ".uk-lead-item-title a @href"
+transform = ["abs_url"]

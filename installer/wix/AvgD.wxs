@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AvgD — WiX v5 MSI (per-user, no UAC).
+     Build: wix build -arch x64 -d AppVersion=1.0.0 -d StageDir=dist\stage-msi installer\wix\AvgD.wxs -o dist\artifacts\AvgD-1.0.0.msi -->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="AvgD"
+           Manufacturer="AvgD"
+           Version="$(var.AppVersion)"
+           UpgradeCode="C7F5A4C2-1B7E-4B02-9E55-2F6D7D2A9F31"
+           Scope="perUser"
+           Compressed="yes"
+           InstallerVersion="500">
+    <SummaryInformation Description="AvgD - PEP registry" Manufacturer="AvgD" />
+    <MajorUpgrade DowngradeErrorMessage="Новіша версія AvgD уже встановлена." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AvgDIcon.ico" SourceFile="..\..\crates\avgd-server\resources\avgd.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AvgDIcon.ico" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/vsevolodanhelis/avgD" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="AvgD">
+          <Component Id="MainExe" Guid="*">
+            <File Source="$(var.StageDir)\avgd.exe" KeyPath="yes" />
+            <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="AvgD"
+                      WorkingDirectory="INSTALLFOLDER" Advertise="yes" />
+          </Component>
+          <Component Id="WebView2Loader" Guid="*">
+            <File Source="$(var.StageDir)\WebView2Loader.dll" KeyPath="yes" />
+          </Component>
+          <Component Id="InstallMarker" Guid="*">
+            <File Source="$(var.StageDir)\install.json" KeyPath="yes" />
+          </Component>
+          <Component Id="Docs" Guid="*">
+            <File Source="$(var.StageDir)\README.md" />
+            <File Source="$(var.StageDir)\LICENSE" />
+            <File Source="$(var.StageDir)\THIRD_PARTY_NOTICES.md" />
+            <File Source="$(var.StageDir)\CHANGELOG.md" />
+            <File Source="$(var.StageDir)\USER_GUIDE.md" KeyPath="yes" />
+          </Component>
+          <Directory Id="SeedDir" Name="seed">
+            <Component Id="SeedDb" Guid="*">
+              <File Source="$(var.StageDir)\seed\registry.db" KeyPath="yes" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="AvgD" Level="1">
+      <ComponentRef Id="MainExe" />
+      <ComponentRef Id="WebView2Loader" />
+      <ComponentRef Id="InstallMarker" />
+      <ComponentRef Id="Docs" />
+      <ComponentRef Id="SeedDb" />
+    </Feature>
+  </Package>
+</Wix>

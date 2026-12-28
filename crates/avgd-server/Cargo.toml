@@ -1,0 +1,29 @@
+[package]
+name = "avgd"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "avgd"
+path = "src/main.rs"
+
+[dependencies]
+avgd-core = { path = "../avgd-core" }
+avgd-export = { path = "../avgd-export" }
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+tokio.workspace = true
+axum.workspace = true
+url.workspace = true
+rusqlite.workspace = true
+chrono.workspace = true
+reqwest.workspace = true
+sha2.workspace = true
+futures-util.workspace = true
+zip.workspace = true
+wry = "0.58"
+tao = "0.38"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_System_Console", "Win32_System_Threading", "Win32_Foundation", "Win32_Storage_FileSystem", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }

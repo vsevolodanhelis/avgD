@@ -1,0 +1,52 @@
+id = "hcj"
+name = "Вища рада правосуддя — Склад"
+name_en = "High Council of Justice — Members"
+kind = "html"
+enabled = true
+match = ["https://hcj.gov.ua/page/sklad-vyshchoyi-rady-pravosuddya", "https://hcj.gov.ua/page/sklad-vyshchoyi-rady-pravosuddya?*", "https://www.hcj.gov.ua/page/sklad-vyshchoyi-rady-pravosuddya*"]
+url = "https://hcj.gov.ua/page/sklad-vyshchoyi-rady-pravosuddya"
+description = "Чинний склад Вищої ради правосуддя: кожна картка ПІБ + посада в окремій комірці таблиці."
+
+[registry]
+category = "national"
+organization = "Вища рада правосуддя"
+country = "Україна"
+
+[row]
+selector = "td:has(> a[href^='/page/'] > strong)"
+
+[request]
+delay_ms = 500
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+selector = "a strong"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+selector = "a em"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "profile"
+label = "Профіль"
+label_en = "Profile URL"
+selector = "a @href"
+transform = ["abs_url"]

@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: ilammy/msvc-dev-cmd@v1
+      - name: Tests
+        run: cargo test --workspace
+      - name: Clippy (informational)
+        run: cargo clippy --workspace --all-targets
+      - name: Release build smoke test
+        run: cargo build --release -p avgd

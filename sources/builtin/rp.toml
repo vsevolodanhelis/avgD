@@ -1,0 +1,53 @@
+id = "rp"
+name = "Рахункова палата — Керівництво"
+name_en = "Accounting Chamber — Leadership"
+kind = "html"
+enabled = true
+match = ["https://rp.gov.ua/kerivnictvo", "https://rp.gov.ua/kerivnictvo/", "https://rp.gov.ua/kerivnictvo?*"]
+url = "https://rp.gov.ua/kerivnictvo"
+description = "Голова, заступник Голови, секретар та заступник секретаря Рахункової палати (картка «Члени Рахункової палати» — окреме джерело rp-cleni)."
+
+[registry]
+category = "national"
+organization = "Рахункова палата"
+country = "Україна"
+
+[row]
+# Колективна картка «Члени Рахункової палати» веде на /cleni-raxunkovoyi-palati — її пропускаємо.
+selector = "#page-items-list .uk-teaser-default:not(:has(a[href='/cleni-raxunkovoyi-palati']))"
+
+[request]
+delay_ms = 500
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+selector = "a.uk-position-cover @title"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+selector = ".teaser-title"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "profile"
+label = "Профіль"
+label_en = "Profile URL"
+selector = "a.uk-position-cover @href"
+transform = ["abs_url"]

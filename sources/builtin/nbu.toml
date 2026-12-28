@@ -1,0 +1,52 @@
+id = "nbu"
+name = "Національний банк України — Рада та Правління"
+name_en = "National Bank of Ukraine — Council and Board"
+kind = "html"
+enabled = true
+match = ["https://bank.gov.ua/ua/about/structure", "https://bank.gov.ua/ua/about/structure?*", "https://bank.gov.ua/about/structure*"]
+url = "https://bank.gov.ua/ua/about/structure"
+description = "Члени Ради Національного банку та Правління (посада — з картки на сторінці структури)."
+
+[registry]
+category = "national"
+organization = "Національний банк України"
+country = "Україна"
+
+[row]
+selector = ".widget-organizationalStructure .team .item"
+
+[request]
+delay_ms = 500
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+selector = "a.title"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+selector = ".small.light-grey.pt"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "profile"
+label = "Профіль"
+label_en = "Profile URL"
+selector = "a.title @href"
+transform = ["abs_url"]

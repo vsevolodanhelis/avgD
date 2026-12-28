@@ -1,0 +1,52 @@
+id = "nazk"
+name = "НАЗК — Керівництво"
+name_en = "NACP — Leadership"
+kind = "html"
+enabled = true
+match = ["https://nazk.gov.ua/uk/team", "https://nazk.gov.ua/uk/team/", "https://nazk.gov.ua/uk/team/?*"]
+url = "https://nazk.gov.ua/uk/team/"
+description = "Керівництво Національного агентства з питань запобігання корупції."
+
+[registry]
+category = "national"
+organization = "НАЗК"
+country = "Україна"
+
+[row]
+selector = "div.one-manager"
+
+[request]
+delay_ms = 500
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+selector = "h4.manager-info"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+selector = "span.manager-position"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "profile"
+label = "Профіль"
+label_en = "Profile URL"
+selector = "a.button @href"
+transform = ["abs_url"]

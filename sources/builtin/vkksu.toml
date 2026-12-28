@@ -1,0 +1,53 @@
+id = "vkksu"
+name = "ВККС України — Склад Комісії"
+name_en = "High Qualification Commission of Judges — Members"
+kind = "html"
+enabled = true
+match = ["https://www.vkksu.gov.ua/rubric/sklad-komisiyi", "https://www.vkksu.gov.ua/rubric/sklad-komisiyi?*", "https://vkksu.gov.ua/rubric/sklad-komisiyi*"]
+url = "https://www.vkksu.gov.ua/rubric/sklad-komisiyi"
+description = "Члени Вищої кваліфікаційної комісії суддів України (перша та друга палати). Посада береться з наступного абзацу після ПІБ; robots.txt вимагає паузу 10 с."
+
+[registry]
+category = "national"
+organization = "ВККСУ"
+country = "Україна"
+
+[row]
+selector = "div.field-name-body .field-item > p:has(> a > strong)"
+
+[request]
+delay_ms = 1000
+
+[[fields]]
+key = "pib"
+label = "ПІБ"
+label_en = "Full name"
+selector = "a > strong"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "ipn"
+label = "ІПН"
+label_en = "Tax ID (RNOKPP)"
+# Сторінка не публікує ІПН — колонка лишається порожньою.
+
+[[fields]]
+key = "dob"
+label = "Дата народження"
+label_en = "Date of birth"
+# Сторінка не публікує дату народження — колонка лишається порожньою.
+
+[[fields]]
+key = "position"
+label = "Посада"
+label_en = "Position"
+# «+ p» — наступний елемент-сусід рядка (абзац із посадою).
+selector = "+ p"
+transform = ["collapse_ws"]
+
+[[fields]]
+key = "profile"
+label = "Профіль"
+label_en = "Profile URL"
+selector = "a @href"
+transform = ["abs_url"]

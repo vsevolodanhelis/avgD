@@ -3,6 +3,19 @@
 Формат: [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/), версіонування —
 [SemVer](https://semver.org/lang/uk/).
 
+## [1.0.1] — 2026-12-28
+
+### Змінено
+- Релізи перенесено в основний публічний репозиторій `vsevolodanhelis/avgD`
+  (GitHub Releases `v1.0.1`: `setup.exe`, `.msi`, `portable.zip`, `latest.json`,
+  `SHA256SUMS.txt`; pinned-реліз `data-snapshot-2025-02` зі снимком НАЗК — там само).
+- Вбудована перевірка оновлень за замовчуванням звертається до
+  `https://github.com/vsevolodanhelis/avgD/releases/latest/download/latest.json`.
+- `release.yml` публікує реліз у тому самому репозиторії через вбудований
+  `GITHUB_TOKEN`; окремий секрет `RELEASES_TOKEN` більше не потрібен.
+- Репозиторій `avgD-releases` заархівовано; у його релізі `v1.0.0` залишено
+  `latest.json`-місток на `v1.0.1`, тож уже встановлені 1.0.0 оновлюються до 1.0.1.
+
 ## [1.0.0] — 2026-12-28
 
 Перший production-реліз.

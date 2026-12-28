@@ -1,8 +1,8 @@
 ; AvgD — Inno Setup installer (per-user, no UAC).
-; Build: ISCC.exe /DAppVersion=1.0.0 /DSourceRoot=dist\stage-inno installer\inno\AvgD.iss
+; Build: ISCC.exe /DAppVersion=1.0.1 /DSourceRoot=dist\stage-inno installer\inno\AvgD.iss
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #ifndef SourceRoot
   #define SourceRoot "..\..\dist\stage-inno"

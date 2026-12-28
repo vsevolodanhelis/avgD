@@ -102,7 +102,7 @@ checksum = "107d767ae7f210ff0fc54d5c3a5b82d419af40bac5d038cc0a8a85c1c9720d0c"
 
 [[package]]
 name = "avgd"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "avgd-core",
  "avgd-export",
@@ -125,7 +125,7 @@ dependencies = [
 
 [[package]]
 name = "avgd-core"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "encoding_rs",
  "regex",
@@ -140,7 +140,7 @@ dependencies = [
 
 [[package]]
 name = "avgd-export"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "rust_xlsxwriter",
  "serde_json",

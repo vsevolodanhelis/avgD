@@ -5,7 +5,7 @@ on:
     tags: ["v*"]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   release:
@@ -24,7 +24,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force -Path list | Out-Null
           if (-not (Test-Path list\Shortpep_17801.xml)) {
-            Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/vsevolodanhelis/avgD-releases/releases/download/data-snapshot-2025-02/Shortpep_17801.xml" -OutFile list\Shortpep_17801.xml
+            Invoke-WebRequest -UseBasicParsing -Uri "https://github.com/${{ github.repository }}/releases/download/data-snapshot-2025-02/Shortpep_17801.xml" -OutFile list\Shortpep_17801.xml
           }
       - name: Stage (seed DB, installer stages, portable ZIP)
         shell: pwsh
@@ -64,22 +64,21 @@ jobs:
           $m = [regex]::Match($text, "(?ms)^## \[$([regex]::Escape($v))\][^\n]*\n(.*?)(?=^## \[|\z)")
           if ($m.Success) { Set-Content -Path dist\notes.md -Value $m.Groups[1].Value.Trim() -Encoding UTF8 }
           python scripts/make_latest.py --version $v --tag "v$v" --artifacts-dir dist/artifacts --notes-file dist/notes.md --out-dir dist
-      - name: Publish to avgD-releases
+      - name: Publish release (same repository)
         shell: pwsh
         env:
-          GH_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           $ErrorActionPreference = "Stop"
-          if (-not $env:GH_TOKEN) { throw "RELEASES_TOKEN secret is not configured" }
           $v = "${{ github.ref_name }}".TrimStart('v')
           $tag = "v$v"
-          $repo = "vsevolodanhelis/avgD-releases"
+          $repo = "${{ github.repository }}"
           $notes = if (Test-Path dist\notes.md) { "dist\notes.md" } else { "CHANGELOG.md" }
           gh release view $tag --repo $repo *> $null
           if ($LASTEXITCODE -eq 0) {
-            gh release edit $tag --repo $repo --title "AvgD $v" --notes-file $notes
+            gh release edit $tag --repo $repo --title "AvgD $v" --notes-file $notes --latest
           } else {
-            gh release create $tag --repo $repo --title "AvgD $v" --notes-file $notes --target master
+            gh release create $tag --repo $repo --title "AvgD $v" --notes-file $notes --latest
           }
           Copy-Item dist\latest.json,dist\SHA256SUMS.txt dist\artifacts\
           Get-ChildItem dist\artifacts -File | Where-Object { $_.Extension -ne ".wixpdb" } | ForEach-Object { gh release upload $tag --repo $repo --clobber $_.FullName }

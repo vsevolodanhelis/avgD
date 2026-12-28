@@ -1,7 +1,7 @@
 ## Швидкий старт
 
-Користувачам: завантажте `AvgD-1.0.0-setup.exe` (або `.msi` / `-portable.zip`) із
-релізів `https://github.com/vsevolodanhelis/avgD-releases/releases` та встановіть.
+Користувачам: завантажте `AvgD-1.0.1-setup.exe` (або `.msi` / `-portable.zip`) із
+релізів `https://github.com/vsevolodanhelis/avgD/releases` та встановіть.
 Детальна інструкція — [`docs/USER_GUIDE.md`](docs/USER_GUIDE.md). Під час першого
 запуску вбудований знімок НАЗК (`seed\registry.db`, 65 688 осіб) автоматично
 копіюється в теку даних.
@@ -266,7 +266,7 @@ instance.json            лише поки відкрите вікно
   встановлення; іконка та VERSIONINFO (`ProductName=AvgD`, версія з `Cargo.toml`) вбудовуються
   в `avgd.exe` через `build.rs` (windres для GNU, rc.exe для MSVC).
 - **Оновлення**: `avgd` перевіряє
-  `https://github.com/vsevolodanhelis/avgD-releases/releases/latest/download/latest.json`
+  `https://github.com/vsevolodanhelis/avgD/releases/latest/download/latest.json`
   (перевизначення — `AVGD_UPDATE_URL`), показує банер «Доступна нова версія» та вікно з описом
   змін. Завантаження (`POST /api/update/download`) пише файл у `<data>\updates\<ver>\`, звіряє
   **SHA-256** і розмір; `POST /api/update/apply` копіює `avgd.exe` у тимчасовий помічник і після
@@ -290,15 +290,17 @@ instance.json            лише поки відкрите вікно
   копіювання діагностики), `POST /api/open-folder`.
 - **CLI**: `avgd seed-db`, `avgd restore-backup`, `avgd apply-update` (службовий помічник
   оновлення); змінні `AVGD_LOG`, `AVGD_UPDATE_URL`, `AVGD_SEED_PATH`.
-- **Репозиторії**: `vsevolodanhelis/avgD` — код (публічний), `vsevolodanhelis/avgD-releases` —
-  релізи: `AvgD-<ver>-setup.exe`, `AvgD-<ver>.msi`, `AvgD-<ver>-portable.zip`, `SHA256SUMS.txt`,
-  `latest.json`; окремий pinned-реліз `data-snapshot-2025-02` з `Shortpep_17801.xml` (сировина
-  для seed-бази, у git не зберігається).
-- **CI/CD** (`.github/workflows`): `ci.yml` — тести, clippy, release-збірка на `windows-latest`;
-  `release.yml` (тег `v*`) — тести → release-збірка (MSVC) → завантаження снимка → seed →
-  `scripts/stage.ps1` → Inno Setup → WiX MSI (v5.0.2) → `scripts/make_latest.py` → публікація в
-  `avgD-releases` через секрет `RELEASES_TOKEN` (fine-grained PAT із `contents:write`).
-- **Локальна збірка**: `pwsh scripts/build-release.ps1 -Version 1.0.0` (ISCC.exe та `wix`
+- **Репозиторій і релізи**: sevolodanhelis/avgD — код і релізи в одному публічному
+  репозиторії: GitHub Release <ver> з AvgD-<ver>-setup.exe, AvgD-<ver>.msi,
+  AvgD-<ver>-portable.zip, SHA256SUMS.txt, latest.json; окремий pinned-реліз
+  data-snapshot-2025-02 з Shortpep_17801.xml (сировина для seed-бази, у git не зберігається).
+  Колишній окремий репозиторій vgD-releases заархівований (лише як місток для старих 1.0.0).
+- **CI/CD** (.github/workflows): ci.yml — тести, clippy, release-збірка на windows-latest;
+  
+elease.yml (тег *) — тести → release-збірка (MSVC) → завантаження снимка → seed →
+  scripts/stage.ps1 → Inno Setup → WiX MSI (v5.0.2) → scripts/make_latest.py → публікація
+  релізу в сам vgD через вбудований GITHUB_TOKEN (permissions: contents: write).
+- **Локальна збірка**: `pwsh scripts/build-release.ps1 -Version 1.0.1` (ISCC.exe та `wix`
   використовуються, якщо встановлені; інакше — portable ZIP, `latest.json`, `SHA256SUMS.txt`).
 - **Ліцензія**: проприєтарна EULA від імені AvgD (`LICENSE`), сторонні компоненти —
   `THIRD_PARTY_NOTICES.md`, історія змін — `CHANGELOG.md`.
@@ -522,7 +524,7 @@ docs/                     USER_GUIDE.md — керівництво корист�
 installer/inno/           AvgD.iss — per-user установщик Inno Setup
 installer/wix/            AvgD.wxs — per-user MSI (WiX v5)
 scripts/                  build-release.ps1, stage.ps1 (seed + staging + portable ZIP), make_latest.py (latest.json, SHA256SUMS)
-.github/workflows/        ci.yml (тести/збірка), release.yml (реліз у avgD-releases за тегом v*)
+.github/workflows/        ci.yml (тести/збірка), release.yml (реліз у GitHub Releases репозиторію avgD за тегом v*)
 dist/                     (генерується) seed/registry.db, stage-*, artifacts/*, latest.json, SHA256SUMS.txt
 LICENSE                   EULA AvgD; THIRD_PARTY_NOTICES.md; CHANGELOG.md
 ```

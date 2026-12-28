@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
-"""Generates latest.json + SHA256SUMS.txt for the avgD-releases GitHub repository.
+"""Generates latest.json + SHA256SUMS.txt for the GitHub Releases of the main avgD repository.
 
 Usage:
-  python scripts/make_latest.py --version 1.0.0 --tag v1.0.0 --artifacts-dir dist/artifacts \
+  python scripts/make_latest.py --version 1.0.1 --tag v1.0.1 --artifacts-dir dist/artifacts \
       --notes-file dist/notes.md --out-dir dist
 """
 import argparse, hashlib, io, json, os
 from datetime import datetime, timezone
 
-REPO = "vsevolodanhelis/avgD-releases"
+REPO = "vsevolodanhelis/avgD"
 
 
 def sha256(path):

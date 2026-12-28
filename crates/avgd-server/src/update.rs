@@ -1,7 +1,7 @@
 //! Built-in update check, downloader and detached update helper.
 //!
 //! The release pipeline publishes `latest.json` and the installers/portable
-//! archive to the public `avgD-releases` GitHub repository. The app checks
+//! archive as GitHub Releases of the main `avgD` repository. The app checks
 //! `releases/latest/download/latest.json`, shows a banner when a newer version
 //! is available, downloads the matching asset, verifies its SHA-256 and then
 //! hands over to a detached helper process (`avgd apply-update ...`) which
@@ -20,7 +20,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 pub const DEFAULT_UPDATE_URL: &str =
-    "https://github.com/vsevolodanhelis/avgD-releases/releases/latest/download/latest.json";
+    "https://github.com/vsevolodanhelis/avgD/releases/latest/download/latest.json";
 pub const INSTALL_DIR_NAME: &str = "AvgD";
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq, Eq)]
@@ -712,7 +712,7 @@ mod tests {
             "tag": "v1.2.0",
             "published_at": "2026-12-28T18:00:00Z",
             "notes": "Нове у 1.2.0",
-            "html_url": "https://github.com/vsevolodanhelis/avgD-releases/releases/tag/v1.2.0",
+            "html_url": "https://github.com/vsevolodanhelis/avgD/releases/tag/v1.2.0",
             "assets": {
                 "setup": {"name": "AvgD-1.2.0-setup.exe", "url": "https://github.com/x/AvgD-1.2.0-setup.exe", "sha256": "AA", "size": 10},
                 "msi": {"name": "AvgD-1.2.0.msi", "url": "https://github.com/x/AvgD-1.2.0.msi", "sha256": "bb", "size": 11},

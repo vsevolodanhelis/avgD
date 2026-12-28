@@ -1,7 +1,7 @@
 # Stages AvgD release files (seed, installer stages, portable ZIP).
-# Usage: pwsh scripts/stage.ps1 -Version 1.0.0 [-Snapshot list\Shortpep_17801.xml] [-ExeDir target\release]
+# Usage: pwsh scripts/stage.ps1 -Version 1.0.1 [-Snapshot list\Shortpep_17801.xml] [-ExeDir target\release]
 param(
-  [string]$Version = "1.0.0",
+  [string]$Version = "1.0.1",
   [string]$Snapshot = "list\Shortpep_17801.xml",
   [string]$ExeDir = "target\release",
   [switch]$SkipSeed

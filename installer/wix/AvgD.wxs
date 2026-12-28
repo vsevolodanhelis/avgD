@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- AvgD — WiX v5 MSI (per-user, no UAC).
-     Build: wix build -arch x64 -d AppVersion=1.0.0 -d StageDir=dist\stage-msi installer\wix\AvgD.wxs -o dist\artifacts\AvgD-1.0.0.msi -->
+     Build: wix build -arch x64 -d AppVersion=1.0.1 -d StageDir=dist\stage-msi installer\wix\AvgD.wxs -o dist\artifacts\AvgD-1.0.1.msi -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
   <Package Name="AvgD"
            Manufacturer="AvgD"

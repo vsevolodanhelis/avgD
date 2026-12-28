@@ -28,7 +28,9 @@ if (-not $iscc) {
 }
 if ($iscc) {
   $isccPath = if ($iscc.Source) { $iscc.Source } else { $iscc.FullName }
-  & $isccPath "/DAppVersion=$Version" "/DSourceRoot=dist\stage-inno" "/DArtifactsDir=dist\artifacts" "installer\inno\AvgD.iss"
+  $src = (Resolve-Path "dist\stage-inno").Path
+  $art = (Resolve-Path "dist\artifacts").Path
+  & $isccPath "/DAppVersion=$Version" "/DSourceRoot=$src" "/DArtifactsDir=$art" "installer\inno\AvgD.iss"
   if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
 } else {
   Write-Warning "ISCC.exe (Inno Setup) not found - setup.exe skipped"
@@ -41,7 +43,9 @@ if (-not $wix) {
 }
 if ($wix) {
   $wixPath = if ($wix.Source) { $wix.Source } else { $wix.FullName }
-  & $wixPath build -arch x64 "-d" "AppVersion=$Version" "-d" "StageDir=dist\stage-msi" "installer\wix\AvgD.wxs" "-o" "dist\artifacts\AvgD-$Version.msi"
+  $src = (Resolve-Path "dist\stage-msi").Path
+  $out = Join-Path (Resolve-Path "dist\artifacts").Path "AvgD-$Version.msi"
+  & $wixPath build -arch x64 "-d" "AppVersion=$Version" "-d" "StageDir=$src" "installer\wix\AvgD.wxs" "-o" "$out"
   if ($LASTEXITCODE -ne 0) { throw "wix build failed" }
 } else {
   Write-Warning "wix.exe (WiX v5) not found - MSI skipped"

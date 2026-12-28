@@ -40,7 +40,9 @@ jobs:
         run: |
           $ErrorActionPreference = "Stop"
           $v = "${{ github.ref_name }}".TrimStart('v')
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" "/DSourceRoot=dist\stage-inno" "/DArtifactsDir=dist\artifacts" "installer\inno\AvgD.iss"
+          $src = (Resolve-Path dist\stage-inno).Path
+          $art = (Resolve-Path dist\artifacts).Path
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" "/DAppVersion=$v" "/DSourceRoot=$src" "/DArtifactsDir=$art" "installer\inno\AvgD.iss"
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
       - name: Build MSI (WiX)
         shell: pwsh
@@ -49,7 +51,9 @@ jobs:
           dotnet tool install --global wix
           $env:PATH = "$env:USERPROFILE\.dotnet\tools;$env:PATH"
           $v = "${{ github.ref_name }}".TrimStart('v')
-          wix build -arch x64 -d "AppVersion=$v" -d "StageDir=dist\stage-msi" installer\wix\AvgD.wxs -o "dist\artifacts\AvgD-$v.msi"
+          $src = (Resolve-Path dist\stage-msi).Path
+          $out = Join-Path (Resolve-Path dist\artifacts).Path "AvgD-$v.msi"
+          wix build -arch x64 -d "AppVersion=$v" -d "StageDir=$src" installer\wix\AvgD.wxs -o "$out"
           if ($LASTEXITCODE -ne 0) { throw "wix build failed" }
       - name: Release notes + latest.json + SHA256SUMS
         shell: pwsh

@@ -20,18 +20,18 @@
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsDir" Name="Programs">
         <Directory Id="INSTALLFOLDER" Name="AvgD">
-          <Component Id="MainExe" Guid="*">
+          <Component Id="MainExe" Guid="6F2C1A54-3B7D-4E61-9A0B-2C5D8E7F1A01">
             <File Source="$(var.StageDir)\avgd.exe" KeyPath="yes" />
             <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="AvgD"
                       WorkingDirectory="INSTALLFOLDER" Advertise="yes" />
           </Component>
-          <Component Id="WebView2Loader" Guid="*">
+          <Component Id="WebView2Loader" Guid="6F2C1A54-3B7D-4E61-9A0B-2C5D8E7F1A02">
             <File Source="$(var.StageDir)\WebView2Loader.dll" KeyPath="yes" />
           </Component>
-          <Component Id="InstallMarker" Guid="*">
+          <Component Id="InstallMarker" Guid="6F2C1A54-3B7D-4E61-9A0B-2C5D8E7F1A03">
             <File Source="$(var.StageDir)\install.json" KeyPath="yes" />
           </Component>
-          <Component Id="Docs" Guid="*">
+          <Component Id="Docs" Guid="6F2C1A54-3B7D-4E61-9A0B-2C5D8E7F1A04">
             <File Source="$(var.StageDir)\README.md" />
             <File Source="$(var.StageDir)\LICENSE" />
             <File Source="$(var.StageDir)\THIRD_PARTY_NOTICES.md" />
@@ -39,7 +39,7 @@
             <File Source="$(var.StageDir)\USER_GUIDE.md" KeyPath="yes" />
           </Component>
           <Directory Id="SeedDir" Name="seed">
-            <Component Id="SeedDb" Guid="*">
+            <Component Id="SeedDb" Guid="6F2C1A54-3B7D-4E61-9A0B-2C5D8E7F1A05">
               <File Source="$(var.StageDir)\seed\registry.db" KeyPath="yes" />
             </Component>
           </Directory>
